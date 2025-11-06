@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Image Generator Pro</title>
+
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #141e30, #243b55);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      padding: 30px;
+      text-align: center;
+      width: 380px;
+      transition: 0.3s ease;
+    }
+
+    .container:hover {
+      transform: scale(1.02);
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #00e5ff;
+    }
+
+    .prompt-box {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    button {
+      background: #00e5ff;
+      border: none;
+      color: #000;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #00bcd4;
+      transform: translateY(-2px);
+    }
+
+    img {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .loading {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #ffeb3b;
+    }
+
+    footer {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🧱 HTML Structure -->
+  <div class="container">
+    <h1>✨ AI Image Generator Pro ✨</h1>
+
+    <div class="prompt-box">
+      <input type="text" id="userPrompt" placeholder="Enter prompt (e.g., sunset mountain)" />
+    </div>
+
+    <div class="buttons">
+      <button id="generateBtn">🎨 Generate</button>
+      <button id="downloadBtn">⬇️ Download</button>
+      <button id="clearBtn">🧹 Clear</button>
+    </div>
+
+    <img id="resultImage" src="https://dummyimage.com/600x400/ffffff/000000&text=Your+AI+Image" alt="Generated image" />
+    <p id="loadingText" class="loading" style="display: none;">⏳ Generating image...</p>
+
+    <footer>© 2025 Chaitanya | AI Image Generator</footer>
+  </div>
+
+  <!-- ⚙️ JavaScript Logic -->
+  <script>
+    const generateBtn = document.getElementById("generateBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const userPrompt = document.getElementById("userPrompt");
+    const resultImage = document.getElementById("resultImage");
+    const loadingText = document.getElementById("loadingText");
+
+    // 🎨 Generate Image
+    generateBtn.addEventListener("click", async () => {
+      const prompt = userPrompt.value.trim();
+      if (!prompt) {
+        alert("Please enter a prompt!");
+        return;
+      }
+
+      loadingText.style.display = "block";
+      resultImage.src = "https://i.gifer.com/YCZH.gif"; // loading gif
+
+      try {
+        const imageUrl = `https://source.unsplash.com/600x400/?${encodeURIComponent(prompt)}`;
+        setTimeout(() => {
+          resultImage.src = imageUrl;
+          loadingText.style.display = "none";
+        }, 1500);
+      } catch (error) {
+        alert("Error generating image!");
+        loadingText.style.display = "none";
+      }
+    });
+
+    // ⬇️ Download Image
+    downloadBtn.addEventListener("click", () => {
+      const imageUrl = resultImage.src;
+      const link = document.createElement("a");
+      link.href = imageUrl;
+      link.download = "generated_image.jpg";
+      link.click();
+    });
+
+    // 🧹 Clear Image
+    clearBtn.addEventListener("click", () => {
+      resultImage.src = "https://dummyimage.com/600x400/ffffff/000000&text=Your+AI+Image";
+      userPrompt.value = "";
+    });
+  </script>
+</body>
+</html>
